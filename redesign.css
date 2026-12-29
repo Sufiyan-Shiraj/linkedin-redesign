@@ -1,0 +1,2206 @@
+/* ============================================================================
+   LINKEDIN — EDITORIAL CAREER ATELIER (Unofficial Redesign Concept)
+   Scoped to [data-design="redesign"] so switching to "Classic" restores the
+   original 2026 LinkedIn interface cleanly with zero artifact bleed.
+   Supports Light ("Editorial Paper") + Dark ("Obsidian Slate") + Focus Mode.
+   ============================================================================ */
+
+/* Redesign-only elements stay hidden in Classic mode */
+.vl-rd-only {
+  display: none;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-rd-only {
+  display: revert;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-rd-flex {
+  display: flex;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-rd-grid {
+  display: grid;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-rd-inline {
+  display: inline-flex;
+}
+
+/* ============================================================================
+   CONCEPT SHOWCASE STRIP (visible in both Classic & Redesign modes)
+   ============================================================================ */
+.vl-concept-bar {
+  position: relative;
+  z-index: 120;
+  min-height: 36px;
+  padding: 4px 16px;
+  background: #0d121c;
+  color: rgba(248, 250, 252, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vl-concept-bar.is-hidden {
+  display: none;
+}
+
+.vl-concept-bar__inner {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vl-concept-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vl-concept-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(79, 158, 255, 0.14);
+  border: 1px solid rgba(79, 158, 255, 0.3);
+  color: #93c5fd;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vl-concept-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.7);
+  animation: vlConceptPulse 2.4s ease-out infinite;
+}
+
+@keyframes vlConceptPulse {
+  0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.65); }
+  70% { box-shadow: 0 0 0 6px rgba(96, 165, 250, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+}
+
+.vl-concept-tagline {
+  color: rgba(203, 213, 225, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.vl-concept-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.vl-seg-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vl-seg-switch__btn {
+  border: 0;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.75);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: background-color 180ms ease, color 180ms ease;
+  white-space: nowrap;
+}
+
+.vl-seg-switch__btn:hover {
+  color: #fff;
+}
+
+.vl-seg-switch__btn.is-active {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.vl-concept-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(241, 245, 249, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+.vl-concept-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.vl-concept-btn.is-active {
+  background: rgba(79, 158, 255, 0.22);
+  border-color: rgba(79, 158, 255, 0.5);
+  color: #bfdbfe;
+}
+
+.vl-concept-btn kbd {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.vl-concept-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(203, 213, 225, 0.7);
+}
+
+.vl-concept-dismiss:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Restore pill when concept bar is hidden */
+.vl-concept-restore {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 190;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(13, 18, 28, 0.9);
+  backdrop-filter: blur(12px);
+  color: #f8fafc;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.vl-concept-restore:hover {
+  transform: translateY(-1px);
+  background: #0d121c;
+}
+
+/* ============================================================================
+   DESIGN TOKENS — LIGHT ("Editorial Paper")
+   ============================================================================ */
+html[data-design="redesign"] {
+  background: #f5f2eb;
+  color-scheme: light;
+}
+
+html[data-design="redesign"][data-theme="dark"] {
+  background: #0b0e14;
+  color-scheme: dark;
+}
+
+#vanta-linkedin-root[data-design="redesign"] {
+  --vl-font: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vl-font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --vl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --vl-canvas: #f5f2eb;
+  --vl-surface: #fffdf9;
+  --vl-surface-warm: #f9f6f0;
+  --vl-surface-cool: #edf2ff;
+  --vl-surface-unread: #eef4ff;
+  --vl-surface-subtle: #efeae0;
+  --vl-surface-glass: rgba(255, 253, 249, 0.78);
+
+  --vl-hover-soft: rgba(15, 23, 42, 0.045);
+  --vl-hover-med: rgba(15, 23, 42, 0.085);
+  --vl-hover-strong: rgba(15, 23, 42, 0.13);
+
+  --vl-blue: #0b57d0;
+  --vl-blue-hover: #0842a0;
+  --vl-blue-tint: rgba(11, 87, 208, 0.085);
+  --vl-blue-tint-strong: rgba(11, 87, 208, 0.15);
+  --vl-blue-focus: #3b82f6;
+
+  --vl-green: #047857;
+  --vl-green-hover: #065f46;
+  --vl-green-tint: rgba(4, 120, 87, 0.1);
+  --vl-amber: #b45309;
+  --vl-amber-tint: rgba(217, 119, 6, 0.11);
+  --vl-red: #c81e1e;
+  --vl-present-bg: #e0ecff;
+  --vl-present-text: #0842a0;
+
+  --vl-text-primary: #111827;
+  --vl-text-secondary: #475569;
+  --vl-text-muted: #64748b;
+  --vl-text-disabled: #94a3b8;
+
+  --vl-border-faint: rgba(15, 23, 42, 0.075);
+  --vl-border-subtle: rgba(15, 23, 42, 0.08);
+  --vl-border-light: rgba(15, 23, 42, 0.13);
+  --vl-border-control: rgba(15, 23, 42, 0.22);
+  --vl-border-strong: rgba(15, 23, 42, 0.45);
+
+  --vl-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px var(--vl-border-faint);
+  --vl-shadow-hover: 0 10px 28px -10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.09);
+  --vl-shadow-raised: 0 14px 36px -8px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--vl-border-faint);
+  --vl-shadow-modal: 0 24px 64px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --vl-shadow-glass: 0 8px 32px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.07);
+
+  --vl-radius-sm: 8px;
+  --vl-radius-md: 14px;
+  --vl-radius-lg: 20px;
+  --vl-radius-pill: 999px;
+
+  --vl-header-h: 64px;
+  --vl-container-w: 1192px;
+
+  --vl-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --vl-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: var(--vl-font);
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--vl-text-primary);
+  background-color: var(--vl-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 42% at 14% 0%, rgba(11, 87, 208, 0.075), transparent 62%),
+    radial-gradient(ellipse 52% 38% at 88% 8%, rgba(217, 119, 6, 0.055), transparent 60%);
+  background-attachment: fixed;
+  transition: background-color 260ms var(--vl-ease-std), color 220ms var(--vl-ease-std);
+}
+
+/* ============================================================================
+   DESIGN TOKENS — DARK ("Obsidian Slate")
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] {
+  --vl-canvas: #0b0e14;
+  --vl-surface: #131823;
+  --vl-surface-warm: #171d2a;
+  --vl-surface-cool: #152238;
+  --vl-surface-unread: rgba(79, 158, 255, 0.12);
+  --vl-surface-subtle: #1b2230;
+  --vl-surface-glass: rgba(15, 20, 30, 0.8);
+
+  --vl-hover-soft: rgba(255, 255, 255, 0.05);
+  --vl-hover-med: rgba(255, 255, 255, 0.09);
+  --vl-hover-strong: rgba(255, 255, 255, 0.14);
+
+  --vl-blue: #4f9eff;
+  --vl-blue-hover: #7bb6ff;
+  --vl-blue-tint: rgba(79, 158, 255, 0.14);
+  --vl-blue-tint-strong: rgba(79, 158, 255, 0.22);
+  --vl-blue-focus: #60a5fa;
+
+  --vl-green: #34d399;
+  --vl-green-hover: #6ee7b7;
+  --vl-green-tint: rgba(52, 211, 153, 0.14);
+  --vl-amber: #fbbf24;
+  --vl-amber-tint: rgba(251, 191, 36, 0.13);
+  --vl-red: #f87171;
+  --vl-present-bg: rgba(79, 158, 255, 0.18);
+  --vl-present-text: #93c5fd;
+
+  --vl-text-primary: rgba(241, 245, 249, 0.94);
+  --vl-text-secondary: rgba(203, 213, 225, 0.7);
+  --vl-text-muted: rgba(148, 163, 184, 0.8);
+  --vl-text-disabled: rgba(148, 163, 184, 0.42);
+
+  --vl-border-faint: rgba(255, 255, 255, 0.07);
+  --vl-border-subtle: rgba(255, 255, 255, 0.075);
+  --vl-border-light: rgba(255, 255, 255, 0.13);
+  --vl-border-control: rgba(255, 255, 255, 0.22);
+  --vl-border-strong: rgba(255, 255, 255, 0.45);
+
+  --vl-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 0 0 1px var(--vl-border-faint);
+  --vl-shadow-hover: 0 14px 32px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --vl-shadow-raised: 0 18px 48px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --vl-shadow-modal: 0 28px 80px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --vl-shadow-glass: 0 12px 36px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.09);
+
+  background-image:
+    radial-gradient(ellipse 70% 42% at 15% -2%, rgba(79, 158, 255, 0.14), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 88% 12%, rgba(52, 211, 153, 0.06), transparent 58%);
+}
+
+/* Subtle archival grain texture overlay */
+#vanta-linkedin-root[data-design="redesign"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"]::before {
+  opacity: 0.04;
+}
+
+/* Ensure layout layers sit above grain */
+#vanta-linkedin-root[data-design="redesign"] > main,
+#vanta-linkedin-root[data-design="redesign"] > header,
+#vanta-linkedin-root[data-design="redesign"] > .vl-search-subbar {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   FLOATING GLASS HEADER
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: auto;
+  padding: 12px 16px 6px;
+  background: transparent;
+  border-bottom: 0;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-header__inner {
+  max-width: var(--vl-container-w);
+  height: 58px;
+  padding: 0 12px 0 14px;
+  background: var(--vl-surface-glass);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-radius: var(--vl-radius-pill);
+  box-shadow: var(--vl-shadow-glass);
+  gap: 12px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-logo-btn {
+  width: auto;
+  height: 36px;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 0 6px 0 2px;
+  border-radius: 10px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-logo-btn svg {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(11, 87, 208, 0.25);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-logo-btn svg path {
+  fill: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-logo-mark-tag {
+  font-family: var(--vl-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--vl-blue);
+  background: var(--vl-blue-tint);
+  border: 1px solid rgba(11, 87, 208, 0.16);
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-logo-mark-tag {
+  border-color: rgba(79, 158, 255, 0.28);
+}
+
+/* Search Pill + ⌘K Keycap */
+#vanta-linkedin-root[data-design="redesign"] .vl-search-wrap {
+  flex: 0 1 290px;
+  width: 290px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-wrap.is-expanded,
+#vanta-linkedin-root[data-design="redesign"] .vl-header.is-compact-nav .vl-search-wrap {
+  width: 460px;
+  flex-basis: 460px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-bar {
+  height: 38px;
+  background: var(--vl-surface-subtle);
+  border: 1px solid var(--vl-border-faint);
+  border-radius: var(--vl-radius-pill);
+  padding: 0 8px 0 14px;
+  gap: 4px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-bar:hover {
+  border-color: var(--vl-border-light);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-wrap.is-focused .vl-search-bar {
+  background: var(--vl-surface);
+  border-color: var(--vl-blue);
+  box-shadow: 0 0 0 3px var(--vl-blue-tint-strong);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-bar__icon {
+  color: var(--vl-text-muted);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-bar__input::placeholder {
+  color: var(--vl-text-muted);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--vl-border-light);
+  background: var(--vl-surface);
+  color: var(--vl-text-muted);
+  font-family: var(--vl-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-kbd-hint:hover {
+  color: var(--vl-text-primary);
+  border-color: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-search-dropdown {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border-light);
+  border-radius: var(--vl-radius-lg);
+  box-shadow: var(--vl-shadow-raised);
+}
+
+/* Nav Items as sleek pills */
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__list {
+  gap: 2px;
+  align-items: center;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__btn {
+  min-width: 68px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--vl-text-secondary);
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__btn:hover {
+  color: var(--vl-text-primary);
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__btn.is-active {
+  color: var(--vl-blue);
+  background: var(--vl-blue-tint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__btn.is-active::after {
+  display: none;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__divider {
+  background: var(--vl-border-subtle);
+  height: 28px;
+  margin: 0 4px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__premium {
+  color: var(--vl-amber);
+  max-width: 96px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__premium .vl-nav__label {
+  color: var(--vl-amber);
+  font-weight: 600;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__premium:hover {
+  background: var(--vl-amber-tint);
+  color: var(--vl-amber);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__premium:hover .vl-nav__label {
+  color: var(--vl-amber);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-nav__badge-count {
+  background: var(--vl-blue);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--vl-surface);
+  font-family: var(--vl-font-mono);
+  font-size: 10px;
+}
+
+/* Search Subbar */
+#vanta-linkedin-root[data-design="redesign"] .vl-search-subbar {
+  background: var(--vl-surface-glass);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--vl-border-subtle);
+  box-shadow: none;
+  margin-top: 6px;
+}
+
+/* ============================================================================
+   LAYOUT & FOCUS MODE
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-main {
+  max-width: var(--vl-container-w);
+  padding: 20px 16px 64px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-grid-3 {
+  grid-template-columns: 248px minmax(0, 1fr) 316px;
+  gap: 24px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-grid-2-wide-left {
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 24px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-grid-2-wide-right {
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 24px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-stack {
+  gap: 16px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-stack-lg {
+  gap: 18px;
+}
+
+/* FOCUS MODE — serene single-column reading atelier */
+#vanta-linkedin-root[data-design="redesign"][data-focus="on"] .vl-grid-3 {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-focus="on"] .vl-grid-3 > aside {
+  display: none;
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-focus="on"] .vl-prompt-card,
+#vanta-linkedin-root[data-design="redesign"][data-focus="on"] .vl-post.is-promoted {
+  display: none;
+}
+
+/* ============================================================================
+   CARD PRIMITIVES & ENTRANCE MOTION
+   ============================================================================ */
+@keyframes vlCardRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-card {
+  background: var(--vl-surface);
+  border-radius: var(--vl-radius-lg);
+  box-shadow: var(--vl-shadow-card);
+  border: 0;
+  transition: box-shadow 220ms var(--vl-ease-std), transform 220ms var(--vl-ease-enter), background-color 220ms ease;
+  animation: vlCardRise 360ms var(--vl-ease-enter) both;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post:hover {
+  box-shadow: var(--vl-shadow-hover);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-card-footer-btn {
+  border-top-color: var(--vl-border-subtle);
+  color: var(--vl-text-secondary);
+  font-weight: 600;
+  border-radius: 0 0 var(--vl-radius-lg) var(--vl-radius-lg);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-card-footer-btn:hover {
+  background: var(--vl-hover-soft);
+  color: var(--vl-blue);
+}
+
+/* Buttons */
+#vanta-linkedin-root[data-design="redesign"] .vl-btn {
+  border-radius: var(--vl-radius-pill);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 140ms var(--vl-ease-enter), background-color 150ms ease, box-shadow 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn:active {
+  transform: scale(0.975);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn--primary {
+  background: var(--vl-blue);
+  color: #fff;
+  box-shadow: 0 4px 14px -4px rgba(11, 87, 208, 0.5);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn--primary:hover {
+  background: var(--vl-blue-hover);
+  box-shadow: 0 6px 18px -4px rgba(11, 87, 208, 0.55);
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-btn--primary {
+  color: #081226;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn--outline-blue {
+  color: var(--vl-blue);
+  border-color: rgba(11, 87, 208, 0.4);
+  box-shadow: none;
+  background: transparent;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn--outline-blue:hover {
+  background: var(--vl-blue-tint);
+  border-color: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-btn--outline-blue {
+  border-color: rgba(79, 158, 255, 0.45);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn--outline-dark {
+  color: var(--vl-text-primary);
+  border-color: var(--vl-border-control);
+  background: transparent;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-btn--outline-dark:hover {
+  background: var(--vl-hover-soft);
+  border-color: var(--vl-border-strong);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-pill {
+  background: var(--vl-surface);
+  color: var(--vl-text-secondary);
+  border-color: var(--vl-border-light);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 14px;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-pill:hover {
+  background: var(--vl-hover-soft);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-pill.is-active {
+  background: var(--vl-blue);
+  color: #fff;
+  border-color: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-pill.is-active {
+  color: #081226;
+}
+
+/* ============================================================================
+   EDITORIAL GREETING HERO + TOPIC FILTER STRIP (HOME)
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-editorial-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 22px 16px;
+  border-radius: var(--vl-radius-lg);
+  background:
+    radial-gradient(ellipse 90% 90% at 95% 0%, rgba(11, 87, 208, 0.13), transparent 58%),
+    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(217, 119, 6, 0.08), transparent 55%),
+    var(--vl-surface);
+  box-shadow: var(--vl-shadow-card);
+  position: relative;
+  overflow: hidden;
+  animation: vlCardRise 320ms var(--vl-ease-enter) both;
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-editorial-hero {
+  background:
+    radial-gradient(ellipse 80% 95% at 95% 0%, rgba(79, 158, 255, 0.2), transparent 58%),
+    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(52, 211, 153, 0.09), transparent 55%),
+    var(--vl-surface);
+}
+
+.vl-editorial-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--vl-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vl-text-muted);
+}
+
+.vl-editorial-hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vl-green);
+}
+
+.vl-editorial-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.vl-editorial-hero__title {
+  margin: 2px 0 0;
+  font-family: var(--vl-font-serif);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--vl-text-primary);
+}
+
+.vl-editorial-hero__title em {
+  font-style: italic;
+  color: var(--vl-blue);
+}
+
+.vl-editorial-hero__sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--vl-text-secondary);
+  max-width: 440px;
+}
+
+.vl-editorial-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vl-hero-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vl-border-light);
+  background: var(--vl-surface);
+  color: var(--vl-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.vl-hero-chip-btn:hover {
+  border-color: var(--vl-blue);
+  color: var(--vl-blue);
+}
+
+.vl-hero-chip-btn.is-active {
+  background: var(--vl-blue);
+  border-color: var(--vl-blue);
+  color: #fff;
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-hero-chip-btn.is-active {
+  color: #081226;
+}
+
+.vl-editorial-hero__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--vl-border-subtle);
+}
+
+.vl-hero-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-faint);
+  text-align: left;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.vl-hero-metric:hover {
+  border-color: var(--vl-blue);
+  transform: translateY(-1px);
+}
+
+.vl-hero-metric__val {
+  font-family: var(--vl-font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vl-text-primary);
+  line-height: 1.2;
+}
+
+.vl-hero-metric__label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--vl-text-muted);
+}
+
+/* Topic Filter Chips Bar — wraps cleanly so no pill slices mid-word */
+#vanta-linkedin-root[data-design="redesign"] .vl-topic-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.vl-topic-chip {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vl-border-faint);
+  background: var(--vl-surface);
+  color: var(--vl-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.vl-topic-chip:hover {
+  border-color: var(--vl-blue);
+  color: var(--vl-blue);
+}
+
+.vl-topic-chip.is-active {
+  background: var(--vl-text-primary);
+  border-color: var(--vl-text-primary);
+  color: var(--vl-surface);
+}
+
+/* ============================================================================
+   LEFT RAIL — MINI PROFILE & QUICK LINKS
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__cover {
+  height: 78px;
+  border-radius: var(--vl-radius-lg) var(--vl-radius-lg) 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.25) 100%);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__body {
+  padding: 0 18px 18px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__avatar-btn {
+  margin-top: -38px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--vl-surface), 0 6px 18px rgba(15, 23, 42, 0.16);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__name {
+  margin-top: 10px;
+  font-family: var(--vl-font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__headline {
+  color: var(--vl-text-secondary);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__location {
+  color: var(--vl-text-muted);
+  font-size: 12px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__org {
+  color: var(--vl-text-primary);
+  margin-top: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-mini-profile__org:hover {
+  border-color: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-stats-row {
+  padding: 10px 18px;
+  font-size: 12.5px;
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-stats-row__val {
+  font-family: var(--vl-font-mono);
+  font-weight: 600;
+  color: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-quick-links__item {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-quick-links__item:hover {
+  color: var(--vl-text-primary);
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-premium-card {
+  padding: 14px 18px;
+}
+
+/* ============================================================================
+   FEED TABS, COMPOSER & SORT ROW
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-feed-tabs {
+  padding: 5px;
+  gap: 4px;
+  border-radius: var(--vl-radius-pill);
+  background: var(--vl-surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-feed-tab {
+  height: 36px;
+  border-radius: var(--vl-radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--vl-text-secondary);
+  transition: all 160ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-feed-tab::after {
+  display: none;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-feed-tab.is-active {
+  background: var(--vl-surface);
+  color: var(--vl-text-primary);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 14px 40px 14px 16px;
+  text-align: left;
+  background:
+    radial-gradient(circle at 0% 50%, rgba(111, 66, 193, 0.1), transparent 55%),
+    var(--vl-surface);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__ring {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__ring img,
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__ring .vl-avatar {
+  width: 56px !important;
+  height: 56px !important;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__arc {
+  width: 56px;
+  height: 56px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__sub {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-size: 12px;
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__actions {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin: 0;
+  flex-direction: row;
+  gap: 6px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__actions .vl-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__actions .vl-btn--outline-blue {
+  display: none;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__dismiss {
+  top: 8px;
+  right: 8px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer {
+  padding: 16px 20px 12px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer__trigger {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--vl-radius-pill);
+  background: var(--vl-surface-subtle);
+  border: 1px solid var(--vl-border-faint);
+  color: var(--vl-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer__trigger:hover {
+  background: var(--vl-surface);
+  border-color: var(--vl-blue);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer__action {
+  height: 36px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer__action:hover {
+  background: var(--vl-hover-soft);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-sort-row {
+  padding: 0 4px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-sort-row::before {
+  background: var(--vl-border-subtle);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-sort-btn {
+  font-size: 12px;
+  color: var(--vl-text-muted);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-sort-btn strong {
+  color: var(--vl-text-primary);
+}
+
+/* ============================================================================
+   POST CARDS — EDITORIAL SIGNAL
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-post {
+  overflow: visible;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__context {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--vl-border-faint);
+  color: var(--vl-text-muted);
+  font-size: 12px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__rd-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 22px 0;
+}
+
+.vl-topic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--vl-blue-tint);
+  color: var(--vl-blue);
+  font-family: var(--vl-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vl-topic-badge--promo {
+  background: var(--vl-amber-tint);
+  color: var(--vl-amber);
+}
+
+.vl-read-time {
+  font-family: var(--vl-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--vl-text-muted);
+  text-transform: uppercase;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__header {
+  padding: 14px 22px 0;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__author-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__headline {
+  font-size: 12.5px;
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__time {
+  font-size: 11.5px;
+  color: var(--vl-text-muted);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__body {
+  padding: 14px 22px 16px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--vl-text-primary);
+  letter-spacing: -0.005em;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-hashtag {
+  color: var(--vl-blue);
+  font-weight: 600;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__more-inline {
+  color: var(--vl-blue);
+  font-weight: 600;
+}
+
+/* Rounded Inset Media with subtle hover zoom */
+#vanta-linkedin-root[data-design="redesign"] .vl-post__media {
+  margin: 0 22px 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__media img {
+  transition: transform 420ms var(--vl-ease-enter);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__media:hover img {
+  transform: scale(1.025);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-video-play-btn {
+  width: 64px;
+  height: 64px;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-video-badge {
+  border-radius: 999px;
+  font-family: var(--vl-font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+/* Dramatic Editorial Article Card */
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card {
+  margin: 0 22px 16px;
+  width: calc(100% - 44px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--vl-border-faint);
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.14);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card__graphic {
+  padding: 30px 26px;
+  background:
+    radial-gradient(ellipse 80% 90% at 90% 10%, rgba(79, 158, 255, 0.45), transparent 60%),
+    linear-gradient(135deg, #0b132b 0%, #162447 52%, #0b57d0 100%);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card__kicker {
+  font-family: var(--vl-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(191, 219, 254, 0.9);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card__headline {
+  font-family: var(--vl-font-serif);
+  font-size: clamp(26px, 2.5vw, 32px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card__footer {
+  background: var(--vl-surface-warm);
+  padding: 14px 20px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card__title {
+  color: var(--vl-text-primary);
+  font-weight: 700;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-article-card__domain {
+  font-family: var(--vl-font-mono);
+  font-size: 11px;
+  color: var(--vl-text-muted);
+}
+
+/* Promo strip */
+#vanta-linkedin-root[data-design="redesign"] .vl-promo-strip {
+  margin: 0 22px 16px;
+  border-radius: 14px;
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-faint);
+}
+
+/* Post Action Bar */
+#vanta-linkedin-root[data-design="redesign"] .vl-post__bar {
+  padding: 8px 18px 12px;
+  border-top: 1px solid var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__action {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--vl-text-secondary);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-post__action:hover {
+  background: var(--vl-hover-soft);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-reaction-tray {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border-light);
+  box-shadow: var(--vl-shadow-raised);
+  border-radius: 999px;
+}
+
+/* Comments */
+#vanta-linkedin-root[data-design="redesign"] .vl-comments {
+  background: var(--vl-surface-warm);
+  border-top: 1px solid var(--vl-border-subtle);
+  padding: 14px 22px 18px;
+  border-radius: 0 0 var(--vl-radius-lg) var(--vl-radius-lg);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-comment-input {
+  background: var(--vl-surface);
+  border-color: var(--vl-border-light);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-comment-bubble {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border-faint);
+  border-radius: 14px;
+}
+
+/* ============================================================================
+   RIGHT RAIL — NUMBERED EDITORIAL BRIEFING & PUZZLE
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-news-card {
+  padding: 18px 0 10px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-card__head {
+  padding: 0 20px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-card__title {
+  font-family: var(--vl-font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-card__sub {
+  padding: 0 20px;
+  font-family: var(--vl-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vl-text-muted);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 18px;
+  border-radius: 0;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-item > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-item:hover {
+  background: var(--vl-hover-soft);
+}
+
+.vl-news-num {
+  font-family: var(--vl-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vl-blue);
+  opacity: 0.85;
+  padding-top: 2px;
+  flex: 0 0 18px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-item__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--vl-text-primary);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-item__meta {
+  font-family: var(--vl-font-mono);
+  font-size: 10.5px;
+  color: var(--vl-text-muted);
+  margin-top: 2px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-news-more {
+  margin: 4px 12px 0;
+  border-radius: 10px;
+  color: var(--vl-blue);
+  font-weight: 600;
+}
+
+/* Puzzle Card */
+#vanta-linkedin-root[data-design="redesign"] .vl-puzzle-card {
+  padding: 18px 20px;
+  background:
+    radial-gradient(ellipse 90% 80% at 100% 0%, rgba(224, 106, 26, 0.12), transparent 55%),
+    var(--vl-surface);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-puzzle-card__title {
+  font-family: var(--vl-font-serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-puzzle-preview {
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-faint);
+  border-radius: 14px;
+}
+
+/* Ad card toned down tastefully */
+#vanta-linkedin-root[data-design="redesign"] .vl-ad-card {
+  opacity: 0.9;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-ad-card:hover {
+  opacity: 1;
+}
+
+/* ============================================================================
+   PROFILE PAGE — DRAMATIC LAYERED HERO & INSIGHT TILES
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-profile-sticky {
+  background: var(--vl-surface-glass);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--vl-border-subtle);
+  top: 74px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-profile-hero__cover {
+  height: 220px;
+  border-radius: var(--vl-radius-lg) var(--vl-radius-lg) 0 0;
+  overflow: hidden;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-profile-hero__avatar {
+  background: var(--vl-surface);
+  border-color: var(--vl-surface);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-profile-hero__avatar .vl-avatar {
+  border: 5px solid var(--vl-surface);
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.25);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-profile-hero__name {
+  font-family: var(--vl-font-serif);
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-profile-section__title {
+  font-family: var(--vl-font-serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.vl-profile-insights {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--vl-border-subtle);
+}
+
+.vl-profile-stat {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-faint);
+}
+
+.vl-profile-stat__val {
+  font-family: var(--vl-font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--vl-text-primary);
+}
+
+.vl-profile-stat__label {
+  font-size: 11px;
+  color: var(--vl-text-muted);
+  margin-top: 2px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-exp-row {
+  position: relative;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-exp-row:last-child {
+  border-bottom: 0;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-skill-chip {
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-light);
+  color: var(--vl-text-primary);
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-activity-mini {
+  background: var(--vl-surface-warm);
+  border: 1px solid var(--vl-border-faint);
+  border-radius: 16px;
+  transition: transform 180ms var(--vl-ease-enter), border-color 150ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-activity-mini:hover {
+  transform: translateY(-2px);
+  border-color: var(--vl-blue);
+}
+
+/* ============================================================================
+   JOBS BOARD — SEMANTIC TAGS & SALARY BADGES
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-jobs-prefs-card {
+  background:
+    radial-gradient(ellipse 80% 90% at 100% 0%, rgba(11, 87, 208, 0.09), transparent 60%),
+    var(--vl-surface);
+  border-radius: var(--vl-radius-lg);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-job-row {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--vl-border-faint);
+  transition: background-color 150ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-job-row:hover {
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-job-row__title {
+  color: var(--vl-blue);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.vl-job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vl-job-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--vl-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.vl-job-tag--remote {
+  background: var(--vl-green-tint);
+  color: var(--vl-green);
+}
+
+.vl-job-tag--hybrid {
+  background: var(--vl-blue-tint);
+  color: var(--vl-blue);
+}
+
+.vl-job-tag--onsite {
+  background: var(--vl-amber-tint);
+  color: var(--vl-amber);
+}
+
+.vl-job-tag--salary {
+  background: var(--vl-surface-subtle);
+  color: var(--vl-text-primary);
+  border: 1px solid var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-jobs-upsell {
+  background: var(--vl-surface-warm);
+  border-top-color: var(--vl-border-subtle);
+  border-radius: 0 0 var(--vl-radius-lg) var(--vl-radius-lg);
+}
+
+/* ============================================================================
+   MESSAGING — CONVERSATIONAL BUBBLES & GLASS DOCK
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-shell {
+  border-radius: var(--vl-radius-lg);
+  overflow: hidden;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-topbar,
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-filters,
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-thread__head {
+  border-color: var(--vl-border-subtle);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-search {
+  background: var(--vl-surface-subtle);
+  border-radius: 999px;
+  border: 1px solid var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-conv-row {
+  background: var(--vl-surface);
+  color: var(--vl-text-primary);
+  border-bottom-color: var(--vl-border-faint);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-conv-row__name {
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-conv-row__date,
+#vanta-linkedin-root[data-design="redesign"] .vl-conv-row__snippet {
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-conv-row.is-selected {
+  background: var(--vl-blue-tint);
+  border-left-color: var(--vl-blue);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-conv-row:hover {
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-presence-ring {
+  background: var(--vl-surface);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-stream {
+  background: var(--vl-surface-warm);
+  padding: 18px 20px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-item {
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: flex-end;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-item > div {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border-faint);
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  max-width: 78%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-item.is-self {
+  flex-direction: row-reverse;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-item.is-self > div {
+  background: linear-gradient(135deg, var(--vl-blue) 0%, #1d4ed8 100%);
+  border-color: transparent;
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-msg-item.is-self > div {
+  color: #081226;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-item.is-self .vl-msg-item__time,
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-item.is-self .vl-msg-item__head span {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-msg-item.is-self .vl-msg-item__time,
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-msg-item.is-self .vl-msg-item__head span {
+  color: rgba(8, 18, 38, 0.72);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-compose {
+  background: var(--vl-surface);
+  border-top: 1px solid var(--vl-border-subtle);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-compose__box {
+  background: var(--vl-surface-subtle);
+  border-radius: 14px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-msg-compose__textarea {
+  background: transparent;
+  color: var(--vl-text-primary);
+}
+
+/* Floating Glass Messaging Dock */
+#vanta-linkedin-root[data-design="redesign"] .vl-dock-panel,
+#vanta-linkedin-root[data-design="redesign"] .vl-dock-chat {
+  background: var(--vl-surface-glass);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid var(--vl-border-light);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  box-shadow: var(--vl-shadow-raised);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-dock-header {
+  background: transparent;
+  border-bottom-color: var(--vl-border-subtle);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-dock-header:hover {
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-dock-body {
+  background: transparent;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-dock-header .vl-icon-btn {
+  color: var(--vl-text-secondary);
+}
+
+/* ============================================================================
+   NETWORK & NOTIFICATIONS POLISH
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-net-sidebar__row {
+  color: var(--vl-text-secondary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-net-sidebar__row:hover {
+  color: var(--vl-text-primary);
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-pymk-card,
+#vanta-linkedin-root[data-design="redesign"] .vl-catchup-row {
+  background: var(--vl-surface-warm);
+  border-color: var(--vl-border-faint);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-pymk-card {
+  border-radius: 16px;
+  border: 1px solid var(--vl-border-faint);
+  transition: transform 180ms var(--vl-ease-enter), box-shadow 180ms ease;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-pymk-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--vl-shadow-hover);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-notif-row {
+  background: var(--vl-surface);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-notif-row.is-unread {
+  background: var(--vl-surface-unread);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-notif-row:hover {
+  background: var(--vl-hover-soft);
+}
+
+/* ============================================================================
+   POPOVERS, MODALS, INPUTS, TOASTS & COMMAND PALETTE (⌘K)
+   ============================================================================ */
+#vanta-linkedin-root[data-design="redesign"] .vl-popover,
+#vanta-linkedin-root[data-design="redesign"] .vl-modal {
+  background: var(--vl-surface);
+  color: var(--vl-text-primary);
+  border: 1px solid var(--vl-border-light);
+  box-shadow: var(--vl-shadow-modal);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-modal__head,
+#vanta-linkedin-root[data-design="redesign"] .vl-modal__foot {
+  border-color: var(--vl-border-subtle);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-input,
+#vanta-linkedin-root[data-design="redesign"] .vl-textarea,
+#vanta-linkedin-root[data-design="redesign"] .vl-select,
+#vanta-linkedin-root[data-design="redesign"] .vl-lang-select {
+  background: var(--vl-surface-warm);
+  border-color: var(--vl-border-light);
+  border-radius: 10px;
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer-pill,
+#vanta-linkedin-root[data-design="redesign"] .vl-composer-select-wrap {
+  background: var(--vl-surface-subtle);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-composer-textarea {
+  background: transparent;
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-menu-item:hover,
+#vanta-linkedin-root[data-design="redesign"] .vl-biz-app-btn:hover,
+#vanta-linkedin-root[data-design="redesign"] .vl-biz-link-item:hover {
+  background: var(--vl-hover-soft);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-toast {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-icon-btn:hover {
+  background: var(--vl-hover-med);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-carousel-arrow {
+  background: var(--vl-surface);
+  border-color: var(--vl-border-light);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-carousel-arrow:disabled {
+  background: var(--vl-surface-subtle);
+  border-color: var(--vl-border-faint);
+  color: var(--vl-text-disabled);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-zip-cell {
+  background: var(--vl-surface);
+  border-color: var(--vl-border-light);
+  color: var(--vl-text-primary);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-zip-cell.is-visited {
+  background: rgba(217, 78, 78, 0.25);
+}
+
+#vanta-linkedin-root[data-design="redesign"] .vl-zip-cell.is-current {
+  background: rgba(217, 78, 78, 0.55);
+  color: #fff;
+}
+
+/* Command Palette */
+.vl-modal--cmd {
+  max-width: 580px;
+  border-radius: 20px;
+}
+
+.vl-cmd-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--vl-border-subtle);
+}
+
+.vl-cmd-search input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--vl-text-primary);
+}
+
+.vl-cmd-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.vl-cmd-group {
+  padding: 8px 10px 4px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vl-text-muted);
+}
+
+.vl-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--vl-text-primary);
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 120ms ease;
+}
+
+.vl-cmd-item:hover,
+.vl-cmd-item.is-active {
+  background: var(--vl-blue-tint);
+  color: var(--vl-blue);
+}
+
+.vl-cmd-item__sub {
+  font-size: 11.5px;
+  color: var(--vl-text-muted);
+}
+
+.vl-cmd-item__key {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--vl-border-light);
+  color: var(--vl-text-muted);
+}
+
+/* Dark mode polish for skeleton & muted backgrounds */
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-skeleton-bar {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-verified svg path {
+  stroke: #60a5fa;
+}
+
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-footer,
+#vanta-linkedin-root[data-design="redesign"][data-theme="dark"] .vl-full-footer {
+  color: var(--vl-text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1148px) {
+  #vanta-linkedin-root[data-design="redesign"] .vl-grid-3 {
+    grid-template-columns: 224px minmax(0, 1fr) 288px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .vl-concept-tagline {
+    display: none;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-grid-3 {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-logo-mark-tag,
+  #vanta-linkedin-root[data-design="redesign"] .vl-kbd-hint {
+    display: none;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-profile-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-design="redesign"],
+html[data-design="redesign"] body,
+#vanta-linkedin-root[data-design="redesign"] {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  .vl-concept-bar {
+    padding: 6px 10px;
+  }
+  .vl-concept-bar__inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .vl-concept-btn--hide-sm {
+    display: none;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-header {
+    padding: 8px 10px 4px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-header__inner {
+    height: auto;
+    padding: 8px 10px 6px;
+    border-radius: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-header__left {
+    flex: 1 1 100%;
+    width: 100%;
+    gap: 8px;
+    min-width: 0;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-search-wrap,
+  #vanta-linkedin-root[data-design="redesign"] .vl-search-wrap.is-expanded,
+  #vanta-linkedin-root[data-design="redesign"] .vl-header.is-compact-nav .vl-search-wrap {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-search-bar {
+    height: 36px;
+    min-width: 0;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav__list {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav__item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav__btn {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 4px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav__divider,
+  #vanta-linkedin-root[data-design="redesign"] #vl-biz-trigger,
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav__item:has(#vl-biz-trigger),
+  #vanta-linkedin-root[data-design="redesign"] .vl-nav__item:has(.vl-nav__premium) {
+    display: none;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-main {
+    padding: 12px 10px 48px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-grid-3,
+  #vanta-linkedin-root[data-design="redesign"] .vl-grid-2-wide-left,
+  #vanta-linkedin-root[data-design="redesign"] .vl-grid-2-wide-right {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-editorial-hero {
+    padding: 16px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-editorial-hero__metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-hero-metric {
+    flex-direction: column;
+    gap: 1px;
+    padding: 8px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-prompt-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    padding: 14px 36px 14px 14px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__ring,
+  #vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__ring img,
+  #vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__ring .vl-avatar,
+  #vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__arc {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-prompt-card__actions {
+    grid-column: 1 / span 2;
+    grid-row: 3;
+    margin-top: 8px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-post__media,
+  #vanta-linkedin-root[data-design="redesign"] .vl-article-card,
+  #vanta-linkedin-root[data-design="redesign"] .vl-promo-strip {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-article-card {
+    width: calc(100% - 28px);
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-post__header,
+  #vanta-linkedin-root[data-design="redesign"] .vl-post__body,
+  #vanta-linkedin-root[data-design="redesign"] .vl-post__rd-meta {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-post__bar {
+    padding: 8px 10px 10px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-post__action {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  #vanta-linkedin-root[data-design="redesign"] .vl-profile-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-concept-pulse,
+  #vanta-linkedin-root[data-design="redesign"] .vl-card,
+  #vanta-linkedin-root[data-design="redesign"] .vl-editorial-hero {
+    animation: none !important;
+  }
+}

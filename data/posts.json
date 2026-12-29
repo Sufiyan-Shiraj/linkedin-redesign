@@ -1,0 +1,281 @@
+{
+  "posts": [
+    {
+      "id": "post-1",
+      "authorId": "marcus-holt",
+      "createdAt": "3h",
+      "timestampMs": 1797859000000,
+      "visibility": "anyone",
+      "feedBuckets": ["foryou", "network"],
+      "contextLabel": null,
+      "body": "We spent two weeks deleting eleven redundant modal variants from our design system.\n\nNothing about the product got less capable. Onboarding PR reviews got noticeably faster, keyboard focus stopped escaping nested drawers, and nobody had to guess whether a confirmation belonged in a dialog or an inline banner.\n\nMost UI complexity accumulates politely—one well-intentioned exception at a time. Setting aside a quiet sprint each quarter to subtract has been one of the highest-leverage habits on our platform team.\n\nCurious how other teams schedule maintenance work without letting it slip behind roadmap launches.\n\n#DesignSystems #EngineeringManagement #Frontend",
+      "media": {
+        "type": "image",
+        "src": "assets/images/post_studio.jpg",
+        "alt": "Minimalist sunlit design studio desk with laptop, paper sketches, and coffee mug"
+      },
+      "reactions": {
+        "like": 148,
+        "celebrate": 19,
+        "insightful": 42,
+        "love": 8,
+        "support": 0,
+        "funny": 0
+      },
+      "myReaction": null,
+      "repostCount": 14,
+      "reposted": false,
+      "saved": false,
+      "comments": [
+        {
+          "id": "cmt-101",
+          "authorId": "elena-vasquez",
+          "createdAt": "2h",
+          "text": "The biggest win was honestly the shared focus-trap helper. We stopped reproducing the same Escape-key edge case in every new popover.",
+          "likes": 9,
+          "liked": false
+        },
+        {
+          "id": "cmt-102",
+          "authorId": "naomi-takahashi",
+          "createdAt": "1h",
+          "text": "We call it a \"pruning Friday\" once a month. Keeping a deprecation ledger right next to the component docs made adoption way easier.",
+          "likes": 6,
+          "liked": false
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "post-2",
+      "authorId": "priya-nair",
+      "createdAt": "8h",
+      "timestampMs": 1797841000000,
+      "visibility": "anyone",
+      "feedBuckets": ["foryou", "network"],
+      "contextLabel": {
+        "profileId": "david-chen",
+        "text": "loves this"
+      },
+      "body": "Calibration week wraps up today for our coastal low-frequency recorder units.\n\nOne underrated lesson from maintaining sensors over multi-year deployments: write your metadata format as if the engineer inspecting the files five years from now won't have your internal wiki—or even the same operating system.\n\nPlain headers, documented units, and reproducible checksums sound unexciting until you actually need to compare two winters of raw telemetry side by side.\n\n#SignalProcessing #OpenData #FieldEngineering",
+      "media": {
+        "type": "video",
+        "src": "assets/images/post_lab.jpg",
+        "duration": "1:42",
+        "alt": "Acoustic hardware engineering bench showing waveform diagnostics monitor"
+      },
+      "reactions": {
+        "like": 94,
+        "celebrate": 11,
+        "insightful": 28,
+        "love": 14,
+        "support": 3,
+        "funny": 0
+      },
+      "myReaction": null,
+      "repostCount": 7,
+      "reposted": false,
+      "saved": false,
+      "comments": [
+        {
+          "id": "cmt-201",
+          "authorId": "tomasz-kowalski",
+          "createdAt": "5h",
+          "text": "Self-describing headers save weeks during audits. Too many teams optimize storage bytes and forget readability.",
+          "likes": 5,
+          "liked": false
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "post-3",
+      "authorId": "julian-mercer",
+      "createdAt": "1d",
+      "timestampMs": 1797780000000,
+      "visibility": "anyone",
+      "feedBuckets": ["foryou"],
+      "contextLabel": null,
+      "body": "The asymmetry of reliability work:\n\nWhen systems behave predictably for eighteen months, teams quietly forget the small operational habits that kept them healthy—checksum drills, offline runbooks, clear escalation ownership.\n\nThen one routine maintenance window surfaces every undocumented assumption at once.\n\nThis quarter at Northwave, we published our annual reliability review including the exact maintenance timelines we missed. Transparency builds better engineering judgment than highlight reels ever will.\n\n#Infrastructure #Reliability #Leadership",
+      "media": {
+        "type": "article",
+        "title": "Annual Infrastructure Reliability Review (2026)",
+        "domain": "northwavesystems.example",
+        "alt": "Annual Infrastructure Reliability Review 2026 cover graphic"
+      },
+      "reactions": {
+        "like": 1246,
+        "celebrate": 74,
+        "insightful": 318,
+        "love": 52,
+        "support": 0,
+        "funny": 0
+      },
+      "myReaction": null,
+      "repostCount": 164,
+      "reposted": false,
+      "saved": false,
+      "comments": [
+        {
+          "id": "cmt-301",
+          "authorId": "claire-beaumont",
+          "createdAt": "19h",
+          "text": "Appreciate publishing the missed window estimates too—those are the parts product teams learn the most from.",
+          "likes": 41,
+          "liked": false
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "post-4",
+      "authorId": "david-chen",
+      "createdAt": "1d",
+      "timestampMs": 1797765000000,
+      "visibility": "anyone",
+      "feedBuckets": ["foryou", "network"],
+      "contextLabel": null,
+      "body": "Small debugging win from yesterday: an intermittent archival read timeout only appeared after 40+ days of uptime when a cached directory index rolled over at midnight UTC.\n\nIf you ever wonder why folks insist on realistic clock-skew tests in staging, this is why. Wrote up a short internal checklist and finally retired our oldest workaround.",
+      "media": null,
+      "reactions": {
+        "like": 63,
+        "celebrate": 4,
+        "insightful": 17,
+        "love": 0,
+        "support": 2,
+        "funny": 11
+      },
+      "myReaction": null,
+      "repostCount": 3,
+      "reposted": false,
+      "saved": false,
+      "comments": [],
+      "triggers": []
+    },
+    {
+      "id": "post-5",
+      "authorId": "org-meridian",
+      "authorType": "organization",
+      "createdAt": "2d",
+      "timestampMs": 1797710000000,
+      "visibility": "anyone",
+      "promoted": true,
+      "feedBuckets": ["foryou"],
+      "contextLabel": null,
+      "body": "Design systems built for real operational teams. Explore how Meridian Labs helps engineering organizations standardize dense desktop workflows without sacrificing speed.",
+      "media": {
+        "type": "promo",
+        "headline": "Calm interfaces for complex systems",
+        "subline": "meridianlabs.example · Read the handbook",
+        "cta": "Learn more"
+      },
+      "reactions": {
+        "like": 312,
+        "celebrate": 0,
+        "insightful": 24,
+        "love": 18,
+        "support": 0,
+        "funny": 0
+      },
+      "myReaction": null,
+      "repostCount": 19,
+      "reposted": false,
+      "saved": false,
+      "comments": [],
+      "triggers": []
+    },
+    {
+      "id": "post-6",
+      "authorId": "hannah-lindqvist",
+      "createdAt": "3d",
+      "timestampMs": 1797620000000,
+      "visibility": "connections",
+      "feedBuckets": ["foryou", "network"],
+      "contextLabel": null,
+      "body": "Wrapped up twelve contextual inquiry sessions with archival clerks and field engineers this week.\n\nFavorite quote from the final interview: \"I don't want the screen to look smarter. I want it to look the same place every morning when I open it.\"\n\nConsistency is rarely glamorous in design critiques, yet it is almost always what earns long-term trust in daily tools.\n\n#UXResearch #InformationArchitecture #Accessibility",
+      "media": null,
+      "reactions": {
+        "like": 187,
+        "celebrate": 6,
+        "insightful": 53,
+        "love": 29,
+        "support": 4,
+        "funny": 0
+      },
+      "myReaction": null,
+      "repostCount": 22,
+      "reposted": false,
+      "saved": false,
+      "comments": [
+        {
+          "id": "cmt-601",
+          "authorId": "elena-vasquez",
+          "createdAt": "2d",
+          "text": "Writing that quote on a sticky note above my monitor. Predictable spatial memory beats novelty every time.",
+          "likes": 15,
+          "liked": false
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "post-7",
+      "authorId": "elena-vasquez",
+      "createdAt": "5d",
+      "timestampMs": 1797450000000,
+      "visibility": "anyone",
+      "feedBuckets": ["foryou", "network"],
+      "contextLabel": null,
+      "body": "Published a short note on designing keyboard-accessible filter bars and focus states for high-density desktop tables. If you're auditing ARIA focus rings or Escape-key dismissal this quarter, happy to swap checklists.\n\n#Accessibility #DesignSystems #ProductDesign",
+      "media": null,
+      "reactions": {
+        "like": 54,
+        "celebrate": 8,
+        "insightful": 12,
+        "love": 4,
+        "support": 0,
+        "funny": 0
+      },
+      "myReaction": null,
+      "repostCount": 5,
+      "reposted": false,
+      "saved": false,
+      "comments": [
+        {
+          "id": "cmt-701",
+          "authorId": "david-chen",
+          "createdAt": "4d",
+          "text": "Sharing this with our console UI group—the note on restoring focus to the trigger button after closing a menu is spot on.",
+          "likes": 4,
+          "liked": false
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "id": "post-8",
+      "authorId": "samuel-okafor",
+      "createdAt": "6d",
+      "timestampMs": 1797360000000,
+      "visibility": "anyone",
+      "feedBuckets": ["foryou"],
+      "contextLabel": null,
+      "body": "Reminder before year-end freeze: test restoring one backup from scratch in an isolated environment—not just verifying the scheduled job turned green.\n\nEvery team has a backup schedule. Fewer teams have verified recovery timing under realistic constraints.\n\n#CloudArchitecture #SRE #Reliability",
+      "media": null,
+      "reactions": {
+        "like": 211,
+        "celebrate": 5,
+        "insightful": 64,
+        "love": 0,
+        "support": 0,
+        "funny": 3
+      },
+      "myReaction": null,
+      "repostCount": 31,
+      "reposted": false,
+      "saved": false,
+      "comments": [],
+      "triggers": []
+    }
+  ]
+}

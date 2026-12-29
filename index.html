@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-design="redesign" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn — Editorial Redesign Concept</title>
+  <meta name="description" content="An unofficial redesign concept for LinkedIn: editorial serif typography, warm paper light & obsidian dark themes, focus mode, topic filters, command palette (⌘K), and live Classic vs. Redesign comparison." />
+  <meta name="theme-color" content="#0b57d0" />
+
+  <!-- Open Graph / Discord / Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LinkedIn — Redesign Concept" />
+  <meta property="og:title" content="LinkedIn — Unofficial Redesign Concept" />
+  <meta property="og:description" content="A calmer, sharper reimagination of LinkedIn with editorial typography, light & obsidian dark themes, focus mode, topic filters, ⌘K command palette, and live Classic comparison. Not affiliated with LinkedIn." />
+  <meta property="og:url" content="https://sufiyan-shiraj.github.io/linkedin-redesign/" />
+  <meta property="og:image" content="https://sufiyan-shiraj.github.io/linkedin-redesign/assets/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LinkedIn Unofficial Editorial Redesign Concept showcasing the redesigned feed, dark/light toggle, and focus mode" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LinkedIn — Unofficial Redesign Concept" />
+  <meta name="twitter:description" content="A calmer, sharper reimagination of LinkedIn with editorial typography, light & dark themes, focus mode, topic filters, and a ⌘K command palette." />
+  <meta name="twitter:image" content="https://sufiyan-shiraj.github.io/linkedin-redesign/assets/og-preview.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("vl_redesign_prefs_v1");
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p.designMode === "classic" || p.designMode === "redesign") {
+            document.documentElement.setAttribute("data-design", p.designMode);
+          }
+          if (p.theme === "dark" || p.theme === "light") {
+            document.documentElement.setAttribute("data-theme", p.theme);
+          }
+          if (p.focusMode) {
+            document.documentElement.setAttribute("data-focus", "on");
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="redesign.css" />
+</head>
+<body>
+  <div id="vanta-linkedin-root" data-vanta-app="linkedin" data-design="redesign" data-theme="light">
+    <a class="vl-skip-link" href="#vl-main-content">Skip to main content</a>
+
+    <div id="vl-concept-bar" class="vl-concept-bar" role="region" aria-label="Redesign concept controls"></div>
+
+    <header id="vl-header" class="vl-header" role="banner"></header>
+
+    <div id="vl-search-backdrop" class="vl-backdrop vl-search-backdrop" hidden></div>
+    <div id="vl-search-subbar" class="vl-search-subbar" hidden></div>
+
+    <main id="vl-main-content" class="vl-main" role="main" tabindex="-1">
+      <div class="vl-loading-state" aria-live="polite">
+        <div class="vl-spinner" aria-hidden="true"></div>
+        <span>Loading feed…</span>
+      </div>
+    </main>
+
+    <aside id="vl-msg-dock" class="vl-msg-dock" aria-label="Messaging overlay"></aside>
+
+    <div id="vl-modal-root" class="vl-modal-root" hidden></div>
+    <div id="vl-popover-root" class="vl-popover-root"></div>
+    <div id="vl-toast-region" class="vl-toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="data/seed-bundle.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

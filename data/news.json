@@ -1,0 +1,83 @@
+{
+  "news": [
+    {
+      "id": "news-1",
+      "title": "Regional cloud hubs expand backup storage",
+      "time": "4h ago",
+      "readers": "4,218 readers",
+      "summary": "Mid-sized infrastructure providers across the Pacific Northwest are adding cold-tier archival capacity to meet updated enterprise retention policies."
+    },
+    {
+      "id": "news-2",
+      "title": "Design systems teams shrink component bloat",
+      "time": "7h ago",
+      "readers": "2,894 readers",
+      "summary": "Several product engineering organizations report faster onboarding after consolidating redundant UI primitives into smaller, accessibility-tested token libraries."
+    },
+    {
+      "id": "news-3",
+      "title": "Hybrid hiring stabilizes in Seattle & Portland",
+      "time": "11h ago",
+      "readers": "1,642 readers",
+      "summary": "Q4 postings show steady demand for staff systems engineers, UX researchers, and data governance specialists."
+    },
+    {
+      "id": "news-4",
+      "title": "Open telemetry formats gain municipal backing",
+      "time": "1d ago",
+      "readers": "980 readers",
+      "summary": "Civic transit and coastal monitoring groups announced shared metadata conventions aimed at long-term dataset readability."
+    },
+    {
+      "id": "news-5",
+      "title": "Post-incident reviews shift toward blameless logs",
+      "time": "1d ago",
+      "readers": "3,105 readers",
+      "summary": "Operations teams are replacing rigid root-cause checklists with structured timelines focused on decision context."
+    },
+    {
+      "id": "news-6",
+      "title": "Small studios adopt local-first prototyping",
+      "time": "2d ago",
+      "readers": "712 readers",
+      "summary": "Independent design teams increasingly build offline HTML/CSS prototypes to validate latency and keyboard accessibility earlier."
+    },
+    {
+      "id": "news-7",
+      "title": "Graduate HCI programs emphasize systems literacy",
+      "time": "3d ago",
+      "readers": "1,190 readers",
+      "summary": "Universities are expanding coursework covering distributed state, error recovery, and plain-language technical writing."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "zip",
+      "name": "Zip #644",
+      "subtitle": "Connect the dots in order",
+      "players": "7 connections played",
+      "color": "#e06a1a"
+    },
+    {
+      "id": "sumbreak",
+      "name": "Sumbreak #34",
+      "subtitle": "Balance every column",
+      "players": "6 connections played",
+      "color": "#0a66c2"
+    },
+    {
+      "id": "queens",
+      "name": "Queens #218",
+      "subtitle": "One per row, column & region",
+      "players": "4 connections played",
+      "color": "#7c5fa8"
+    }
+  ],
+  "suggestedSearches": [
+    "design systems",
+    "distributed storage",
+    "software engineer",
+    "ux research",
+    "incident response"
+  ]
+}

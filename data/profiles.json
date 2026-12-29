@@ -1,0 +1,637 @@
+{
+  "currentUserId": "elena-vasquez",
+  "profiles": [
+    {
+      "id": "elena-vasquez",
+      "name": "Elena Vasquez",
+      "pronouns": "She/Her",
+      "headline": "Senior Product Designer at Meridian Labs | Design Systems & HCI",
+      "location": "Seattle, Washington, United States",
+      "email": "elena.vasquez@meridianlabs.example",
+      "website": "elenavasquez.design",
+      "avatar": "assets/images/avatar_elena.jpg",
+      "cover": "assets/images/cover_elena.jpg",
+      "verified": true,
+      "premium": false,
+      "topVoice": false,
+      "degree": "self",
+      "orgId": "org-meridian",
+      "schoolId": "org-uw",
+      "connectionsCount": 412,
+      "followersCount": 1284,
+      "profileViewers": 38,
+      "postImpressions": 241,
+      "searchAppearances": 19,
+      "online": true,
+      "about": "Product designer focused on complex operational software, durable design systems, and readable data interfaces. At Meridian Labs, I lead core workflow architecture and partner closely with systems engineers to simplify incident timelines, permission models, and collaborative review screens.\n\nPreviously spent three years consulting on civic transit tools and research archive interfaces across the Pacific Northwest. Outside of work, I collect field recordings and teach weekend typography workshops.",
+      "experience": [
+        {
+          "title": "Senior Product Designer",
+          "company": "Meridian Labs",
+          "orgId": "org-meridian",
+          "employmentType": "Full-time",
+          "dates": "Mar 2023 - Present",
+          "duration": "3 yrs 10 mos",
+          "current": true,
+          "location": "Seattle, Washington · Hybrid",
+          "description": "Leading design systems governance and core workflow design across observability and incident review products."
+        },
+        {
+          "title": "Product Designer",
+          "company": "Alder & Finch Design",
+          "orgId": "org-alder-finch",
+          "employmentType": "Full-time",
+          "dates": "Jun 2020 - Feb 2023",
+          "duration": "2 yrs 9 mos",
+          "current": false,
+          "location": "Portland, Oregon",
+          "description": "Redesigned internal scheduling, field telemetry dashboards, and archival catalog tools for regional clients."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "orgId": "org-uw",
+          "degree": "M.S., Human Centered Design & Engineering",
+          "dates": "2018 - 2020"
+        },
+        {
+          "school": "Portland State University",
+          "orgId": null,
+          "degree": "B.A., Graphic Design",
+          "dates": "2014 - 2018"
+        }
+      ],
+      "skills": [
+        "Design Systems",
+        "Interaction Design",
+        "Information Architecture",
+        "Usability Testing",
+        "Accessibility (WCAG 2.2)",
+        "Figma",
+        "HTML & CSS Prototyping"
+      ],
+      "featured": [],
+      "recommendations": {
+        "received": [
+          {
+            "authorId": "marcus-holt",
+            "relationship": "Marcus managed Elena directly",
+            "date": "November 2025",
+            "text": "Elena brings rare clarity to ambiguous systems problems. She reduces cluttered workflows into calm, predictable tools without losing the nuance power users rely on."
+          }
+        ],
+        "given": []
+      },
+      "triggers": []
+    },
+    {
+      "id": "david-chen",
+      "name": "David Chen",
+      "pronouns": "He/Him",
+      "headline": "Staff Systems Engineer at Northwave Systems | Distributed Storage & Telemetry",
+      "location": "Bellevue, Washington, United States",
+      "email": "d.chen@northwavesystems.example",
+      "website": "davidchen.dev",
+      "avatar": null,
+      "initials": "DC",
+      "avatarTint": "#2c5f8a",
+      "cover": null,
+      "verified": true,
+      "premium": true,
+      "topVoice": false,
+      "degree": "1st",
+      "orgId": "org-northwave",
+      "schoolId": "org-uw",
+      "connectionsCount": 500,
+      "followersCount": 3420,
+      "mutualIds": ["marcus-holt", "priya-nair"],
+      "online": true,
+      "about": "Working on durable regional storage, replication protocols, and diagnostic tooling at Northwave Systems. I care deeply about boring reliability, clear post-incident writing, and predictable latency under load.",
+      "experience": [
+        {
+          "title": "Staff Systems Engineer",
+          "company": "Northwave Systems",
+          "orgId": "org-northwave",
+          "employmentType": "Full-time",
+          "dates": "Jan 2022 - Present",
+          "duration": "5 yrs",
+          "current": true,
+          "location": "Bellevue, Washington · On-site",
+          "description": "Architecture lead for cross-region archival replication and metadata indexing services."
+        },
+        {
+          "title": "Senior Backend Engineer",
+          "company": "Redwood Cloud",
+          "orgId": "org-redwood-cloud",
+          "employmentType": "Full-time",
+          "dates": "Apr 2018 - Dec 2021",
+          "duration": "3 yrs 9 mos",
+          "current": false,
+          "location": "Seattle, Washington",
+          "description": "Built distributed log ingestion pipelines and automated failover drills."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "orgId": "org-uw",
+          "degree": "B.S., Computer Science",
+          "dates": "2012 - 2016"
+        }
+      ],
+      "skills": ["Distributed Systems", "Go", "Rust", "Storage Architecture", "Linux", "Observability"],
+      "triggers": []
+    },
+    {
+      "id": "priya-nair",
+      "name": "Priya Nair",
+      "pronouns": "She/Her",
+      "headline": "Research Lead, Acoustic & Signal Processing at Pacific Grid Research",
+      "location": "Portland, Oregon, United States",
+      "email": "priya.nair@pacificgrid.example",
+      "website": "",
+      "avatar": "assets/images/avatar_priya.jpg",
+      "cover": null,
+      "verified": true,
+      "premium": false,
+      "topVoice": false,
+      "degree": "1st",
+      "orgId": "org-pacific-grid",
+      "schoolId": "org-uw",
+      "connectionsCount": 388,
+      "followersCount": 1950,
+      "mutualIds": ["elena-vasquez", "david-chen", "hannah-lindqvist"],
+      "online": false,
+      "about": "Leading field telemetry and low-frequency acoustic signal research for Pacific Grid Research. My team designs open data formats and sensor calibration routines for coastal infrastructure monitoring.",
+      "experience": [
+        {
+          "title": "Research Lead, Acoustic & Signal Processing",
+          "company": "Pacific Grid Research",
+          "orgId": "org-pacific-grid",
+          "employmentType": "Full-time",
+          "dates": "Sep 2021 - Present",
+          "duration": "5 yrs 4 mos",
+          "current": true,
+          "location": "Portland, Oregon",
+          "description": "Directing a 12-person group developing long-duration acoustic recorders and baseline anomaly classification."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "orgId": "org-uw",
+          "degree": "Ph.D., Electrical & Computer Engineering",
+          "dates": "2015 - 2020"
+        }
+      ],
+      "skills": ["Signal Processing", "Python", "Embedded Firmware", "Data Analysis", "Technical Writing"],
+      "triggers": []
+    },
+    {
+      "id": "marcus-holt",
+      "name": "Marcus Holt",
+      "pronouns": "He/Him",
+      "headline": "Engineering Manager at Meridian Labs | Building calm platform tools",
+      "location": "Seattle, Washington, United States",
+      "email": "m.holt@meridianlabs.example",
+      "website": "",
+      "avatar": "assets/images/avatar_marcus.jpg",
+      "cover": null,
+      "verified": true,
+      "premium": false,
+      "topVoice": false,
+      "degree": "1st",
+      "orgId": "org-meridian",
+      "schoolId": null,
+      "connectionsCount": 500,
+      "followersCount": 2180,
+      "mutualIds": ["david-chen", "hannah-lindqvist"],
+      "online": true,
+      "about": "Supporting platform and frontend engineers at Meridian Labs. Big believer in crisp RFCs, sustainable on-call rotations, and pairing design with engineering from day one.",
+      "experience": [
+        {
+          "title": "Engineering Manager",
+          "company": "Meridian Labs",
+          "orgId": "org-meridian",
+          "employmentType": "Full-time",
+          "dates": "Feb 2021 - Present",
+          "duration": "5 yrs 11 mos",
+          "current": true,
+          "location": "Seattle, Washington · Hybrid",
+          "description": "Leading three product engineering squads across core workspace, permissions, and integrations."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Colorado Boulder",
+          "orgId": null,
+          "degree": "B.S., Computer Engineering",
+          "dates": "2006 - 2010"
+        }
+      ],
+      "skills": ["Engineering Management", "Software Architecture", "RFC Process", "Mentorship", "TypeScript"],
+      "triggers": []
+    },
+    {
+      "id": "hannah-lindqvist",
+      "name": "Hannah Lindqvist",
+      "pronouns": "She/Her",
+      "headline": "Principal UX Researcher at Alder & Finch Design | Field Research & Accessibility",
+      "location": "Portland, Oregon, United States",
+      "email": "hannah@alderfinch.example",
+      "website": "",
+      "avatar": "assets/images/avatar_hannah.jpg",
+      "cover": null,
+      "verified": false,
+      "premium": false,
+      "topVoice": false,
+      "degree": "1st",
+      "orgId": "org-alder-finch",
+      "schoolId": null,
+      "connectionsCount": 329,
+      "followersCount": 1410,
+      "mutualIds": ["priya-nair", "marcus-holt"],
+      "online": false,
+      "about": "Qualitative researcher exploring how operators, archivists, and analysts make decisions under time pressure. Previously worked on accessibility evaluations for public libraries and transit hubs.",
+      "experience": [
+        {
+          "title": "Principal UX Researcher",
+          "company": "Alder & Finch Design",
+          "orgId": "org-alder-finch",
+          "employmentType": "Full-time",
+          "dates": "Oct 2019 - Present",
+          "duration": "7 yrs 3 mos",
+          "current": true,
+          "location": "Portland, Oregon · Remote",
+          "description": "Leading contextual inquiry engagements and long-horizon usability studies for technical products."
+        }
+      ],
+      "education": [
+        {
+          "school": "Uppsala University",
+          "orgId": null,
+          "degree": "M.Sc., Human-Computer Interaction",
+          "dates": "2013 - 2015"
+        }
+      ],
+      "skills": ["User Research", "Contextual Inquiry", "Accessibility Audits", "Journey Mapping", "Synthesis"],
+      "triggers": []
+    },
+    {
+      "id": "tomasz-kowalski",
+      "name": "Tomasz Kowalski",
+      "pronouns": "He/Him",
+      "headline": "Data Architect at Harborline Consulting | Warehousing & Audit Governance",
+      "location": "Tacoma, Washington, United States",
+      "email": "tkowalski@harborline.example",
+      "website": "",
+      "avatar": null,
+      "initials": "TK",
+      "avatarTint": "#4a6fa5",
+      "cover": null,
+      "verified": false,
+      "premium": false,
+      "topVoice": false,
+      "degree": "1st",
+      "orgId": "org-harborline",
+      "schoolId": null,
+      "connectionsCount": 274,
+      "followersCount": 680,
+      "mutualIds": ["marcus-holt", "samuel-okafor"],
+      "online": false,
+      "about": "Helping regulated enterprises migrate legacy reporting stacks into clean, auditable analytical platforms. Interested in schema longevity and data lineage documentation.",
+      "experience": [
+        {
+          "title": "Data Architect",
+          "company": "Harborline Consulting",
+          "orgId": "org-harborline",
+          "employmentType": "Full-time",
+          "dates": "Dec 2023 - Present",
+          "duration": "3 yrs 1 mo",
+          "current": true,
+          "location": "Tacoma, Washington",
+          "description": "Advising municipal and healthcare clients on warehouse governance and reproducible ETL pipelines."
+        }
+      ],
+      "education": [
+        {
+          "school": "Warsaw University of Technology",
+          "orgId": null,
+          "degree": "M.Sc., Computer Science",
+          "dates": "2011 - 2016"
+        }
+      ],
+      "skills": ["SQL", "Data Modeling", "Data Lineage", "Snowflake", "Python"],
+      "triggers": []
+    },
+    {
+      "id": "naomi-takahashi",
+      "name": "Naomi Takahashi",
+      "pronouns": "She/Her",
+      "headline": "Frontend Engineer at Northwave Systems | Performance & Web Interfaces",
+      "location": "Bellevue, Washington, United States",
+      "email": "ntakahashi@northwavesystems.example",
+      "website": "",
+      "avatar": "assets/images/avatar_naomi.jpg",
+      "cover": null,
+      "verified": true,
+      "premium": false,
+      "topVoice": false,
+      "degree": "2nd",
+      "orgId": "org-northwave",
+      "schoolId": "org-uw",
+      "connectionsCount": 295,
+      "followersCount": 890,
+      "mutualIds": ["david-chen", "elena-vasquez"],
+      "online": true,
+      "about": "Building fast, accessible browser interfaces for cloud topology and log diagnostics. Enthusiastic about CSS grid, keyboard-first workflows, and crisp micro-interactions.",
+      "experience": [
+        {
+          "title": "Frontend Engineer",
+          "company": "Northwave Systems",
+          "orgId": "org-northwave",
+          "employmentType": "Full-time",
+          "dates": "Jul 2023 - Present",
+          "duration": "3 yrs 6 mos",
+          "current": true,
+          "location": "Bellevue, Washington · Hybrid",
+          "description": "Implementing component library standards and real-time visualization dashboards."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "orgId": "org-uw",
+          "degree": "B.S., Informatics",
+          "dates": "2019 - 2023"
+        }
+      ],
+      "skills": ["JavaScript", "TypeScript", "CSS Architecture", "Accessibility", "Web Performance"],
+      "triggers": []
+    },
+    {
+      "id": "omar-al-mansoor",
+      "name": "Omar Al-Mansoor",
+      "pronouns": "He/Him",
+      "headline": "Security Analyst at Cascade Cyberworks | Identity & Incident Response",
+      "location": "Seattle, Washington, United States",
+      "email": "omar.m@cascadecyber.example",
+      "website": "",
+      "avatar": "assets/images/avatar_omar.jpg",
+      "cover": null,
+      "verified": true,
+      "premium": false,
+      "topVoice": false,
+      "degree": "2nd",
+      "orgId": "org-cascade",
+      "schoolId": null,
+      "connectionsCount": 418,
+      "followersCount": 1120,
+      "mutualIds": ["david-chen", "marcus-holt"],
+      "online": false,
+      "about": "Focused on identity federation, endpoint telemetry review, and helping engineering teams run calm, honest tabletop exercises.",
+      "experience": [
+        {
+          "title": "Security Analyst",
+          "company": "Cascade Cyberworks",
+          "orgId": "org-cascade",
+          "employmentType": "Full-time",
+          "dates": "Aug 2022 - Present",
+          "duration": "4 yrs 5 mos",
+          "current": true,
+          "location": "Seattle, Washington",
+          "description": "Leading post-incident log reviews and zero-trust access audits for SaaS customers."
+        }
+      ],
+      "education": [
+        {
+          "school": "Seattle University",
+          "orgId": null,
+          "degree": "B.S., Cybersecurity",
+          "dates": "2017 - 2021"
+        }
+      ],
+      "skills": ["Incident Response", "Threat Modeling", "IAM", "SIEM", "Audit Readiness"],
+      "triggers": []
+    },
+    {
+      "id": "claire-beaumont",
+      "name": "Claire Beaumont",
+      "pronouns": "She/Her",
+      "headline": "Technical Product Manager at Redwood Cloud | Developer Platform",
+      "location": "San Francisco, California, United States",
+      "email": "c.beaumont@redwoodcloud.example",
+      "website": "",
+      "avatar": "assets/images/avatar_claire.jpg",
+      "cover": null,
+      "verified": true,
+      "premium": false,
+      "topVoice": false,
+      "degree": "2nd",
+      "orgId": "org-redwood-cloud",
+      "schoolId": null,
+      "connectionsCount": 500,
+      "followersCount": 2760,
+      "mutualIds": ["david-chen", "marcus-holt", "priya-nair"],
+      "online": false,
+      "about": "Shaping release governance, audit trails, and deployment previews for enterprise developer teams at Redwood Cloud.",
+      "experience": [
+        {
+          "title": "Technical Product Manager",
+          "company": "Redwood Cloud",
+          "orgId": "org-redwood-cloud",
+          "employmentType": "Full-time",
+          "dates": "Apr 2022 - Present",
+          "duration": "4 yrs 9 mos",
+          "current": true,
+          "location": "San Francisco, California · Remote",
+          "description": "Owning developer workflow roadmap across 14,000+ active enterprise teams."
+        }
+      ],
+      "education": [
+        {
+          "school": "McGill University",
+          "orgId": null,
+          "degree": "B.Eng., Software Engineering",
+          "dates": "2012 - 2016"
+        }
+      ],
+      "skills": ["Product Management", "Developer Experience", "Roadmapping", "API Design", "Enterprise SaaS"],
+      "triggers": []
+    },
+    {
+      "id": "samuel-okafor",
+      "name": "Samuel Okafor",
+      "pronouns": "He/Him",
+      "headline": "Cloud Infrastructure Lead at Harborline Consulting | Multi-Region Reliability",
+      "location": "Tacoma, Washington, United States",
+      "email": "s.okafor@harborline.example",
+      "website": "",
+      "avatar": "assets/images/avatar_samuel.jpg",
+      "cover": null,
+      "verified": true,
+      "premium": true,
+      "topVoice": false,
+      "degree": "2nd",
+      "orgId": "org-harborline",
+      "schoolId": null,
+      "connectionsCount": 463,
+      "followersCount": 1640,
+      "mutualIds": ["tomasz-kowalski", "david-chen"],
+      "online": true,
+      "about": "Architecting predictable hybrid cloud migrations and automated backup verification pipelines for public-sector and healthcare organizations.",
+      "experience": [
+        {
+          "title": "Cloud Infrastructure Lead",
+          "company": "Harborline Consulting",
+          "orgId": "org-harborline",
+          "employmentType": "Full-time",
+          "dates": "May 2021 - Present",
+          "duration": "5 yrs 8 mos",
+          "current": true,
+          "location": "Tacoma, Washington · Hybrid",
+          "description": "Leading infrastructure architecture reviews and disaster recovery certification programs."
+        }
+      ],
+      "education": [
+        {
+          "school": "Georgia Institute of Technology",
+          "orgId": null,
+          "degree": "M.S., Computer Science",
+          "dates": "2016 - 2019"
+        }
+      ],
+      "skills": ["Cloud Architecture", "Terraform", "Kubernetes", "Disaster Recovery", "Site Reliability"],
+      "triggers": []
+    },
+    {
+      "id": "rachel-kim",
+      "name": "Rachel Kim",
+      "pronouns": "She/Her",
+      "headline": "Director of Operations at Pacific Grid Research | Program Delivery & Grants",
+      "location": "Portland, Oregon, United States",
+      "email": "rachel.kim@pacificgrid.example",
+      "website": "",
+      "avatar": null,
+      "initials": "RK",
+      "avatarTint": "#7a5c58",
+      "cover": null,
+      "verified": false,
+      "premium": false,
+      "topVoice": false,
+      "degree": "3rd+",
+      "orgId": "org-pacific-grid",
+      "schoolId": null,
+      "connectionsCount": 310,
+      "followersCount": 940,
+      "mutualIds": ["priya-nair"],
+      "online": false,
+      "about": "Overseeing multi-year research operations, site permitting, and field logistics across coastal telemetry stations in Oregon and Washington.",
+      "experience": [
+        {
+          "title": "Director of Operations",
+          "company": "Pacific Grid Research",
+          "orgId": "org-pacific-grid",
+          "employmentType": "Full-time",
+          "dates": "Jan 2020 - Present",
+          "duration": "7 yrs",
+          "current": true,
+          "location": "Portland, Oregon",
+          "description": "Managing annual budgeting, vendor partnerships, and archival record compliance."
+        }
+      ],
+      "education": [
+        {
+          "school": "Oregon State University",
+          "orgId": null,
+          "degree": "MBA",
+          "dates": "2012 - 2014"
+        }
+      ],
+      "skills": ["Operations", "Program Management", "Budgeting", "Stakeholder Alignment", "Compliance"],
+      "triggers": []
+    },
+    {
+      "id": "julian-mercer",
+      "name": "Julian Mercer",
+      "pronouns": "He/Him",
+      "headline": "VP of Applied Infrastructure at Northwave Systems",
+      "location": "Bellevue, Washington, United States",
+      "email": "j.mercer@northwavesystems.example",
+      "website": "northwavesystems.example/leadership",
+      "avatar": "assets/images/avatar_julian.jpg",
+      "cover": "assets/images/cover_julian.jpg",
+      "verified": true,
+      "premium": true,
+      "topVoice": true,
+      "degree": "3rd+",
+      "orgId": "org-northwave",
+      "schoolId": "org-uw",
+      "connectionsCount": 500,
+      "followersCount": 148290,
+      "mutualIds": ["david-chen", "marcus-holt", "priya-nair", "claire-beaumont"],
+      "online": false,
+      "about": "Leading applied infrastructure, long-horizon storage stewardship, and platform reliability at Northwave Systems. I write occasionally about operating large regional networks, engineering judgment, and why simple records outlast complex tooling.",
+      "featured": [
+        {
+          "title": "Designing Archives That Stay Readable Twenty Years Later",
+          "source": "northwavesystems.example",
+          "type": "Article",
+          "summary": "Field notes on open schema discipline, cold-storage checksum drills, and organizational memory."
+        },
+        {
+          "title": "Annual Infrastructure Reliability Review (2026)",
+          "source": "Northwave Systems",
+          "type": "Report",
+          "summary": "A transparent look at regional failover timings, maintenance windows, and lessons from four unplanned events."
+        }
+      ],
+      "experience": [
+        {
+          "title": "VP of Applied Infrastructure",
+          "company": "Northwave Systems",
+          "orgId": "org-northwave",
+          "employmentType": "Full-time",
+          "dates": "Mar 2019 - Present",
+          "duration": "7 yrs 10 mos",
+          "current": true,
+          "location": "Bellevue, Washington",
+          "description": "Overseeing global regional infrastructure, archive integrity programs, and 450+ platform engineers."
+        },
+        {
+          "title": "Director of Platform Engineering",
+          "company": "Redwood Cloud",
+          "orgId": "org-redwood-cloud",
+          "employmentType": "Full-time",
+          "dates": "2014 - 2019",
+          "duration": "5 yrs",
+          "current": false,
+          "location": "Seattle, Washington",
+          "description": "Scaled regional compute clusters and introduced cross-team incident review standards."
+        }
+      ],
+      "education": [
+        {
+          "school": "University of Washington",
+          "orgId": "org-uw",
+          "degree": "M.S., Computer Science & Engineering",
+          "dates": "2002 - 2004"
+        }
+      ],
+      "skills": ["Executive Leadership", "Cloud Infrastructure", "Reliability Engineering", "Archival Systems", "Strategy"],
+      "recommendations": {
+        "received": [],
+        "given": [
+          {
+            "authorId": "david-chen",
+            "relationship": "Julian managed David directly",
+            "date": "May 2025",
+            "text": "David consistently spots subtle failure modes long before traffic exposes them. A steady voice in every design review."
+          }
+        ]
+      },
+      "triggers": []
+    }
+  ]
+}

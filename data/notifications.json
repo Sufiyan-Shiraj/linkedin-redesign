@@ -1,0 +1,112 @@
+{
+  "notifications": [
+    {
+      "id": "notif-1",
+      "category": "my-posts",
+      "unread": true,
+      "time": "2h",
+      "actorId": "david-chen",
+      "secondaryActorId": "marcus-holt",
+      "targetType": "post",
+      "targetId": "post-7",
+      "text": "<strong>David Chen</strong> and <strong>Marcus Holt</strong> reacted to your post: \"Published a short note on designing keyboard-accessible filter bars...\"",
+      "cta": null
+    },
+    {
+      "id": "notif-2",
+      "category": "mentions",
+      "unread": true,
+      "time": "4h",
+      "actorId": "naomi-takahashi",
+      "secondaryActorId": null,
+      "targetType": "post",
+      "targetId": "post-1",
+      "text": "<strong>Naomi Takahashi</strong> commented on a post you engaged with: \"We call it a 'pruning Friday' once a month...\"",
+      "cta": null
+    },
+    {
+      "id": "notif-3",
+      "category": "jobs",
+      "unread": true,
+      "time": "7h",
+      "actorId": "org-northwave",
+      "actorType": "organization",
+      "secondaryActorId": null,
+      "targetType": "jobs",
+      "targetId": "job-1",
+      "text": "New job match: <strong>Staff Product Designer, Design Systems</strong> at <strong>Northwave Systems</strong> in Bellevue, WA (Hybrid).",
+      "cta": {
+        "label": "View job",
+        "action": "open-job",
+        "targetId": "job-1"
+      }
+    },
+    {
+      "id": "notif-4",
+      "category": "all",
+      "unread": false,
+      "time": "10h",
+      "actorId": "tomasz-kowalski",
+      "secondaryActorId": null,
+      "targetType": "profile",
+      "targetId": "tomasz-kowalski",
+      "text": "<strong>Tomasz Kowalski</strong> and <strong>2 other people</strong> viewed your profile. See insights in your network.",
+      "cta": null,
+      "premiumHint": true
+    },
+    {
+      "id": "notif-5",
+      "category": "all",
+      "unread": false,
+      "time": "15h",
+      "actorId": "org-meridian",
+      "actorType": "organization",
+      "secondaryActorId": null,
+      "targetType": "jobs",
+      "targetId": "job-2",
+      "text": "You appeared in <strong>19 searches</strong> this week. People are finding your design systems profile.",
+      "cta": {
+        "label": "View profile",
+        "action": "open-profile",
+        "targetId": "elena-vasquez"
+      }
+    },
+    {
+      "id": "notif-6",
+      "category": "my-posts",
+      "unread": false,
+      "time": "1d",
+      "actorId": "priya-nair",
+      "secondaryActorId": null,
+      "targetType": "post",
+      "targetId": "post-2",
+      "text": "<strong>Priya Nair</strong> posted: Calibration week wraps up today for our coastal low-frequency recorder units...",
+      "cta": null
+    },
+    {
+      "id": "notif-7",
+      "category": "mentions",
+      "unread": false,
+      "time": "2d",
+      "actorId": "hannah-lindqvist",
+      "secondaryActorId": null,
+      "targetType": "post",
+      "targetId": "post-6",
+      "text": "<strong>Hannah Lindqvist</strong> mentioned design consistency in her post: \"I don't want the screen to look smarter...\"",
+      "cta": null
+    },
+    {
+      "id": "notif-8",
+      "category": "jobs",
+      "unread": false,
+      "time": "3d",
+      "actorId": "org-redwood-cloud",
+      "actorType": "organization",
+      "secondaryActorId": null,
+      "targetType": "jobs",
+      "targetId": "job-2",
+      "text": "<strong>Redwood Cloud</strong> is actively recruiting for <strong>Senior UX Researcher</strong> (Remote). Be an early applicant.",
+      "cta": null
+    }
+  ]
+}

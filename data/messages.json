@@ -1,0 +1,118 @@
+{
+  "conversations": [
+    {
+      "id": "conv-1",
+      "participantId": "david-chen",
+      "dateLabel": "Dec 21",
+      "unread": true,
+      "starred": true,
+      "categories": ["focused", "connections", "starred", "unread"],
+      "messages": [
+        {
+          "id": "m-101",
+          "senderId": "david-chen",
+          "time": "10:14 AM",
+          "dayLabel": "DEC 21",
+          "text": "Morning Elena — saw Marcus's post about pruning the modal library. Are we still keeping the archival timeline layout spec aligned with the same spacing tokens?"
+        },
+        {
+          "id": "m-102",
+          "senderId": "elena-vasquez",
+          "time": "10:28 AM",
+          "dayLabel": "DEC 21",
+          "text": "Yes! Same 8px card radius, 24px gutters, and hairline borders. I'll send over the updated keyboard-focus checklist this afternoon."
+        },
+        {
+          "id": "m-103",
+          "senderId": "david-chen",
+          "time": "10:42 AM",
+          "dayLabel": "DEC 21",
+          "text": "Perfect. Ping me whenever you're ready to compare the staging build."
+        }
+      ]
+    },
+    {
+      "id": "conv-2",
+      "participantId": "priya-nair",
+      "dateLabel": "Dec 19",
+      "unread": false,
+      "starred": false,
+      "categories": ["focused", "connections"],
+      "messages": [
+        {
+          "id": "m-201",
+          "senderId": "priya-nair",
+          "time": "4:05 PM",
+          "dayLabel": "DEC 19",
+          "text": "Thanks again for taking a look at our field export mockups. The engineers really appreciated how readable the metadata header became."
+        },
+        {
+          "id": "m-202",
+          "senderId": "elena-vasquez",
+          "time": "4:31 PM",
+          "dayLabel": "DEC 19",
+          "text": "Happy to help anytime! Let me know how the Portland calibration week wraps up."
+        }
+      ]
+    },
+    {
+      "id": "conv-3",
+      "participantId": "marcus-holt",
+      "dateLabel": "Dec 16",
+      "unread": false,
+      "starred": true,
+      "categories": ["focused", "connections", "starred"],
+      "messages": [
+        {
+          "id": "m-301",
+          "senderId": "marcus-holt",
+          "time": "2:18 PM",
+          "dayLabel": "DEC 16",
+          "text": "Let's keep our Thursday 1:1 focused on Q1 staffing and the design systems cleanup sprint notes."
+        },
+        {
+          "id": "m-302",
+          "senderId": "elena-vasquez",
+          "time": "2:24 PM",
+          "dayLabel": "DEC 16",
+          "text": "Sounds good — I'll add the open accessibility items to the doc beforehand."
+        }
+      ]
+    },
+    {
+      "id": "conv-4",
+      "participantId": "hannah-lindqvist",
+      "dateLabel": "Dec 12",
+      "unread": false,
+      "starred": false,
+      "categories": ["focused", "connections"],
+      "messages": [
+        {
+          "id": "m-401",
+          "senderId": "hannah-lindqvist",
+          "time": "11:02 AM",
+          "dayLabel": "DEC 12",
+          "text": "Are you free for coffee next time I'm up in Seattle? Would love to swap notes on your archive interface project."
+        }
+      ]
+    },
+    {
+      "id": "conv-5",
+      "participantId": "claire-beaumont",
+      "dateLabel": "Dec 9",
+      "unread": false,
+      "starred": false,
+      "categories": ["focused", "jobs", "inmail"],
+      "isInMail": true,
+      "messages": [
+        {
+          "id": "m-501",
+          "senderId": "claire-beaumont",
+          "time": "9:40 AM",
+          "dayLabel": "DEC 9",
+          "text": "Hi Elena — our developer platform group at Redwood Cloud is opening a senior systems design role in Q1. No rush at all, just wanted to share it in case anyone in your circle might be interested."
+        }
+      ]
+    }
+  ]
+}

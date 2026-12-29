@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "Staff Product Designer, Design Systems",
+      "orgId": "org-northwave",
+      "company": "Northwave Systems",
+      "location": "Bellevue, Washington (Hybrid)",
+      "posted": "4 hours ago",
+      "earlyApplicant": true,
+      "easyApply": true,
+      "topApplicant": true,
+      "promoted": false,
+      "workType": "Hybrid",
+      "salary": "$182K/yr - $215K/yr",
+      "description": "Lead architecture and cross-team adoption of Northwave's desktop UI token and accessibility library used across 18 cloud console teams. You will partner directly with frontend infrastructure engineers and product researchers to maintain high information density without sacrificing clarity.",
+      "requirements": [
+        "6+ years designing complex developer or enterprise web applications",
+        "Deep fluency in design tokens, accessibility (WCAG 2.2), and interactive prototyping",
+        "Track record shipping shared component libraries across multi-squad organizations"
+      ]
+    },
+    {
+      "id": "job-2",
+      "title": "Senior UX Researcher",
+      "orgId": "org-redwood-cloud",
+      "company": "Redwood Cloud",
+      "location": "United States (Remote)",
+      "posted": "2 days ago",
+      "earlyApplicant": true,
+      "easyApply": true,
+      "topApplicant": true,
+      "promoted": false,
+      "workType": "Remote",
+      "salary": "$160K/yr - $190K/yr",
+      "description": "Plan and execute foundational and evaluative studies across deployment pipelines, release governance, and audit experiences. Work directly with product managers and engineering leads to translate qualitative field insights into durable roadmap decisions.",
+      "requirements": [
+        "5+ years conducting qualitative UX research in B2B or developer tooling",
+        "Comfort synthesizing complex workflows involving technical operators",
+        "Strong communication skills with clear, actionable reporting"
+      ]
+    },
+    {
+      "id": "job-3",
+      "title": "Principal Interaction Designer",
+      "orgId": "org-pacific-grid",
+      "company": "Pacific Grid Research",
+      "location": "Portland, Oregon (Hybrid)",
+      "posted": "5 days ago",
+      "earlyApplicant": false,
+      "easyApply": true,
+      "topApplicant": false,
+      "promoted": false,
+      "workType": "Hybrid",
+      "salary": "$155K/yr - $180K/yr",
+      "description": "Shape browser-based telemetry inspection tools for researchers and coastal utility operators. Help teams turn dense acoustic time-series datasets into calm, readable daily workspaces.",
+      "requirements": [
+        "Experience designing scientific, GIS, or high-density data visualization products",
+        "Strong visual hierarchy and typography fundamentals",
+        "Interest in environmental sensing and public-interest engineering"
+      ]
+    },
+    {
+      "id": "job-4",
+      "title": "Senior Frontend Engineer, Console UI",
+      "orgId": "org-cascade",
+      "company": "Cascade Cyberworks",
+      "location": "Seattle, Washington (On-site)",
+      "posted": "1 week ago",
+      "earlyApplicant": false,
+      "easyApply": false,
+      "topApplicant": false,
+      "promoted": true,
+      "workType": "On-site",
+      "salary": "$170K/yr - $205K/yr",
+      "description": "Build responsive investigation timelines, keyboard-accessible filter bars, and resilient client-side state stores for Cascade's security operations console.",
+      "requirements": [
+        "Strong command of modern JavaScript, TypeScript, HTML, and CSS architecture",
+        "Experience profiling rendering performance on large tabular and timeline datasets"
+      ]
+    },
+    {
+      "id": "job-5",
+      "title": "Product Design Lead, Accessibility",
+      "orgId": "org-harborline",
+      "company": "Harborline Consulting",
+      "location": "Tacoma, Washington (Remote)",
+      "posted": "1 week ago",
+      "earlyApplicant": true,
+      "easyApply": true,
+      "topApplicant": true,
+      "promoted": false,
+      "workType": "Remote",
+      "salary": "$148K/yr - $175K/yr",
+      "description": "Guide public-sector modernization engagements through accessibility reviews, semantic UI patterns, and collaborative handoff workshops.",
+      "requirements": [
+        "Hands-on expertise with keyboard navigation, ARIA patterns, and screen reader testing",
+        "Ability to mentor client designers and engineers in sustainable design systems"
+      ]
+    }
+  ]
+}
